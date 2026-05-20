@@ -7,7 +7,7 @@ class Livro {
   String autor;
   String descricao;
   double valor;
-  int isbn;
+  String isbn;
 
   // Construtor
   Livro({
@@ -24,22 +24,22 @@ class biblioteca {
 
   //Cadastrar Livros
   void cadastrarLivro() {
-    print("Adicionar , informe:");
+    print("\n-- Adcionar livro --");
     String titulo = "";
     double valor = 0;
-    int isbn = 0;
+    String isbn = "";
     String autor = "";
     String descricao = "";
 
-    print("Digite o nome:");
+    print("\n Digite o nome:");
     titulo = stdin.readLineSync()!;
-    print("Digite o autor:");
+    print("\n Digite o autor:");
     autor = stdin.readLineSync()!;
-    print("Digite o valor:");
+    print("\n Digite o valor (Somente numeros):");
     valor = double.parse(stdin.readLineSync()!);
-    print("Digite o isbn:");
-    isbn = int.parse(stdin.readLineSync()!);
-    print("Digite a descrição:");
+    print("\n Digite o isbn:");
+    isbn = stdin.readLineSync()!;
+    print("\n Digite a descrição:");
     descricao = stdin.readLineSync()!;
 
     Livro novoLivro = Livro(
@@ -47,12 +47,12 @@ class biblioteca {
     
     print(novoLivro);
     acervo.add(novoLivro);
-    print('✅ Livro "${novoLivro.titulo}" cadastrado com sucesso!');
+    print(' Livro "${novoLivro.titulo}" cadastrado com sucesso! :)');
   }
 
 
   // Remover livros
-  void removerLivro(int isbnRemover) {
+  void removerLivro(String isbnRemover) {
     //
     int index = acervo.indexWhere((livro) => livro.isbn == isbnRemover);
 
